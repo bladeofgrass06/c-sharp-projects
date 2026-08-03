@@ -1,0 +1,157 @@
+@page "/form"
+@rendermode InteractiveServer
+
+<PageTitle>Form</PageTitle>
+
+<h1>This is a form made with HTML.</h1>
+
+Expose your deepest, darkest secrets in this fun form. <br /> <br />
+
+<!-- Text Box -->
+
+What is your name? <br />
+
+<input type="text" name="textBox" id="name" @bind="boxText" autocomplete="off" /> <br /> <br />
+
+<!-- Number Box -->
+
+What is your age? <br />
+
+<input type="number" name="numberBox" id="age" @bind="boxNumber" min="0" /> <br /> <br />
+
+<!-- Large Text Box -->
+
+What is your life story? <br />
+
+<textarea name="textArea" id="story" @bind="areaText" rows="5" cols="50" ></textarea> <br /> <br />
+
+<!-- Check Box -->
+
+What are your favorite hobbies? <br />
+
+<input type="checkbox" id="art" @bind="isArtChecked" />
+<label for="art">Art</label> <br />
+
+<input type="checkbox" id="entertainment" @bind="isEntertainmentChecked" />
+<label for="entertainment">Entertainment</label> <br />
+
+<input type="checkbox" id="learning" @bind="isLearningChecked" />
+<label for="learning">Learning</label> <br />
+
+<input type="checkbox" id="sports" @bind="isSportsChecked" />
+<label for="sports">Sports</label> <br />
+
+<input type="checkbox" id="vacationing" @bind="isVacationingChecked" />
+<label for="vacationing">Vacationing</label> <br /> <br />
+
+<!-- Radio Button -->
+
+What is your gender? <br />
+
+<input type="radio" name="gender" value="M" id="man" @onchange='(() => selectedRadio = "Man")' />
+<label for="man">Man</label> <br />
+
+<input type="radio" name="gender" value="W" id="woman" @onchange='(() => selectedRadio = "Woman")' />
+<label for="woman">Woman</label> <br />
+
+<input type="radio" name="gender" value="N" id="non-binary" @onchange='(() => selectedRadio = "Non-binary")' />
+<label for="non-binary">Non-binary</label> <br />
+
+<input type="radio" name="gender" value="O" id="other" @onchange='(() => selectedRadio = "")' />
+<label for="other">Other, please specify:</label>
+
+<input type="text" name="radioTextBox" id="otherText" @bind="otherSelectedRadio" /> <br /> <br />
+
+<!-- Drop Down -->
+
+Which continent do you live on? <br />
+
+<select name="dropDown" id="continent" @bind="selectedDropdown" class="custom-dropdown">
+    <option value="None selected">- Select an Option -</option>
+    <option value="North America">North America</option>
+    <option value="South America">South America</option>
+    <option value="Europe">Europe</option>
+    <option value="Africa">Africa</option>
+    <option value="Asia">Asia</option>
+    <option value="Oceania">Oceania</option>
+    <option value="Antarctica">Antarctica</option>
+</select> <br /> <br />
+
+<!-- Switch -->
+
+Would you change anything about your life? <br />
+
+<label class="switch">
+    <input type="checkbox" @bind="IsToggled" />
+    <span class="slider round"></span>
+</label>
+
+If so, briefly describe:
+
+<input type="text" name="switchTextBox" id="change" @bind="switchText" /> <br /> <br />
+
+<!-- Slider -->
+
+From 0 to 100 (worst to best), how would you rate your life? <br />
+
+<input type="range" min="0" max="100" step="1" value="@currentValue" @oninput="UpdateValue" /> <br /> <br />
+
+<!-- Button -->
+
+<button @onclick="ShowResults" class="btn btn-primary">Submit Form</button> <br /> <br />
+
+@foreach (var line in results) { @line <br /> }
+
+<!-- Code -->
+
+@code { 
+    public string boxText { get; set; } = ""; 
+
+    private int boxNumber;
+
+    private string areaText { get; set; } = "";
+
+    private bool isArtChecked { get; set; } = false; 
+    private bool isEntertainmentChecked { get; set; } = false; 
+    private bool isLearningChecked { get; set; } = false; 
+    private bool isSportsChecked { get; set; } = false; 
+    private bool isVacationingChecked { get; set; } = false;
+
+    private string selectedRadio { get; set; } = "";
+    private string otherSelectedRadio { get; set; } = "";
+
+    private string selectedDropdown { get; set; } = "None selected";
+
+    private bool IsToggled { get; set; } = false; 
+    private string switchText { get; set; } = "";
+
+    private int currentValue = 50;
+    private void UpdateValue(ChangeEventArgs e) {
+        if (int.TryParse(e.Value?.ToString(), out int result)) currentValue = result;
+    }
+
+    private List<string> results = new();
+    private void ShowResults() {
+        results.Clear();
+        results.Add($"Name: {boxText}");
+        results.Add($"Age: {boxNumber}");
+        results.Add($"Life Story: {areaText}");
+        results.Add($"Favorite Hobbies: {ShowHobbies()}");
+        results.Add($"Gender: {(selectedRadio.Equals("") ? $"Other ({otherSelectedRadio})" : selectedRadio)}");
+        results.Add($"Continent: {selectedDropdown}");
+        results.Add($"Would Change Life: {(IsToggled ? "Yes" : "No")}");
+        results.Add($"Life Changes: {(switchText.Equals("") ? "No changes" : switchText)}");
+        results.Add($"Life Rating: {currentValue}");
+    }
+    private string ShowHobbies() {
+        string str = "";
+
+        if (isArtChecked) str += "Art ";
+        if (isEntertainmentChecked) str += "Entertainment ";
+        if (isLearningChecked) str += "Learning ";
+        if (isSportsChecked) str += "Sports ";
+        if (isVacationingChecked) str += "Vacationing ";
+
+        return str;
+    }
+}

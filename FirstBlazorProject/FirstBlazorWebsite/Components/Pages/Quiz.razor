@@ -1,0 +1,164 @@
+@page "/quiz"
+@rendermode InteractiveServer
+
+@using Syncfusion.Blazor
+@using Syncfusion.Blazor.Inputs
+@using Syncfusion.Blazor.Buttons
+@using Syncfusion.Blazor.SplitButtons
+@using Syncfusion.Blazor.DropDowns
+@using MudBlazor
+
+<PageTitle>Quiz</PageTitle>
+
+<h1>This is a quiz.</h1>
+
+These components are made with SyncFusion. <br /> <br />
+
+<!-- Text Box -->
+
+Question #1: What is the past tense of "catch"? <br />
+
+<SfTextBox Placeholder='Enter a word...' @bind-Value="userAnswer1"></SfTextBox> <br /> <br />
+
+<!-- Number Box -->
+
+Question #2: What is 9 times 7? <br />
+
+<SfNumericTextBox TValue="int" @bind-Value="userAnswer2"></SfNumericTextBox> <br /> <br />
+
+<!-- Large Text Box -->
+
+Question #3: What is the most common English pangram? <br />
+
+<SfTextArea Placeholder='Enter a sentence...' @bind-Value="userAnswer3"></SfTextArea> <br /> <br />
+
+<!-- Check Box -->
+
+Question #4: "Banana" is a palindrome. <br />
+
+<SfCheckBox Label="Ticked = true, unticked = false" @bind-Checked="userAnswer4"></SfCheckBox> <br /> <br />
+
+<!-- Radio Button -->
+
+Question #5: What bubble led to the 2008 Financial Crisis? <br />
+
+<SfRadioButton Label="dot-com" Name="answers" Value="dot-com" @bind-Checked="userAnswer5"></SfRadioButton>
+<SfRadioButton Label="Housing" Name="answers" Value="Housing" @bind-Checked="userAnswer5"></SfRadioButton>
+<SfRadioButton Label="Finance" Name="answers" Value="Finance" @bind-Checked="userAnswer5"></SfRadioButton> <br /> <br />
+
+<!-- Drop Down -->
+
+Question #6: Which U.S. State was the last state to be admitted to the Union. <br />
+
+<SfDropDownList TItem="string" TValue="string" Placeholder="Select..." DataSource="@dropDownOptions" @bind-Value="userAnswer6">
+</SfDropDownList> <br /> <br />
+
+<!-- Switch -->
+
+Question #7: It takes approximately 8 minutes for light from the Sun to reach Earth. <br />
+
+<label for="switch" style="padding: 10px 10px 10px 0">On = true, Off = false</label>
+
+<SfSwitch id="switch" @bind-Checked="userAnswer7" OnLabel="ON" OffLabel="OFF"></SfSwitch> <br /> <br />
+
+<!-- Slider -->
+
+Question #8: What number is the basis for an octal number system? <br />
+
+<SfSlider TValue="int" @bind-Value="@userAnswer8" Min="0" Max="10" />
+
+<!-- Button -->
+
+<SfButton @onclick="GradeQuiz" class="btn btn-primary">Submit Quiz</SfButton> <br /> <br />
+
+<!-- Code -->
+
+@code { 
+    private const float TOTAL = 8;
+    private float correct = 0;
+
+    private string correctAnswer1 = "caught";
+    private int correctAnswer2 = 63;
+    private string correctAnswer3 = "The quick brown fox jumps over the lazy dog.";
+    private bool correctAnswer4 = false;
+    private string correctAnswer5 = "Housing";
+    private string correctAnswer6 = "Hawaii";
+    private bool correctAnswer7 = true;
+    private int correctAnswer8 = 8;
+
+    private string userAnswer1 { get; set; } = "";
+    private int userAnswer2 { get; set; } = 0;
+    private string userAnswer3 { get; set; } = "";
+    private bool userAnswer4 = false; 
+    private string userAnswer5 = "";
+    private string userAnswer6 = "";
+    private List<string> dropDownOptions = new List<string> { "Alaska", "Puerto Rico", "Hawaii" };
+    private bool userAnswer7 = false;
+    private int userAnswer8 = 0;
+    private void UpdateValue(ChangeEventArgs e) {
+        if (int.TryParse(e.Value?.ToString(), out int result)) userAnswer8 = result;
+    }
+
+    private bool isVisible = false;
+    private void GradeQuiz() { isVisible = true; }
+}
+
+@if (isVisible) {
+    if (userAnswer1.Equals(correctAnswer1)) {
+        correct++;
+        <MudAlert Severity="Severity.Success">Question #1</MudAlert> <br />
+    } else {
+        <MudAlert Severity="Severity.Error">Question #1</MudAlert> <br />
+        <p>Correct Answer: @correctAnswer1</p> <br />
+    }
+    if (userAnswer2 == correctAnswer2) {
+        correct++;
+        <MudAlert Severity="Severity.Success">Question #2</MudAlert> <br />
+    } else {
+        <MudAlert Severity="Severity.Error">Question #2</MudAlert> <br />
+        <p>Correct Answer: @correctAnswer2</p> <br />
+    }
+    if (userAnswer3.Equals(correctAnswer3)) {
+        correct++;
+        <MudAlert Severity="Severity.Success">Question #3</MudAlert> <br />
+    } else {
+        <MudAlert Severity="Severity.Error">Question #3</MudAlert> <br />
+        <p>Correct Answer: @correctAnswer3</p> <br />
+    }
+    if (userAnswer4 == correctAnswer4) {
+        correct++;
+        <MudAlert Severity="Severity.Success">Question #4</MudAlert> <br />
+    } else {
+        <MudAlert Severity="Severity.Error">Question #4</MudAlert> <br />
+        <p>Correct Answer: @correctAnswer4</p> <br />
+    }
+    if (userAnswer5.Equals(correctAnswer5)) {
+        correct++;
+        <MudAlert Severity="Severity.Success">Question #5</MudAlert> <br />
+    } else {
+        <MudAlert Severity="Severity.Error">Question #5</MudAlert> <br />
+        <p>Correct Answer: @correctAnswer5</p> <br />
+    }
+    if (userAnswer6.Equals(correctAnswer6)) {
+        correct++;
+        <MudAlert Severity="Severity.Success">Question #6</MudAlert> <br />
+    } else {
+        <MudAlert Severity="Severity.Error">Question #6</MudAlert> <br />
+        <p>Correct Answer: @correctAnswer6</p> <br />
+    }
+    if (userAnswer7 == correctAnswer7) {
+        correct++;
+        <MudAlert Severity="Severity.Success">Question #7</MudAlert> <br />
+    } else {
+        <MudAlert Severity="Severity.Error">Question #7</MudAlert> <br />
+        <p>Correct Answer: @correctAnswer7</p> <br />
+    }
+    if (userAnswer8 == correctAnswer8) {
+        correct++;
+        <MudAlert Severity="Severity.Success">Question #8</MudAlert> <br />
+    } else {
+        <MudAlert Severity="Severity.Error">Question #8</MudAlert> <br />
+        <p>Correct Answer: @correctAnswer8</p> <br />
+    }
+    <p>Score: @((correct/TOTAL) * 100)%</p>
+}
