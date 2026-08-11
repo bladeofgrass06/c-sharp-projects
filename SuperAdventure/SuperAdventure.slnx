@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Engine/Engine.csproj" Id="6d17ff15-ffd7-4058-b25d-a1d4616955f4" />
+  <Project Path="SuperAdventure/SuperAdventure.csproj" Id="eecf5559-6958-4b39-a953-03cbfca2bc4c" />
+  <Project Path="SuperAdventureConsole/SuperAdventureConsole.csproj" Id="30bbdbea-34e1-41b5-a187-7d99ef362c1d" />
+</Solution>
